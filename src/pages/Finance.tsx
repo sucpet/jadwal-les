@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../store/AppContext';
 import { useLang } from '../store/LanguageContext';
 import { formatCurrency, effectiveHonor, effectiveRate } from '../utils/helpers';
-import { durationMinutes } from '../utils/xuyuan';
+import { durationMinutes, xuYuanTax } from '../utils/xuyuan';
 
 const RATE_PRIVATE    = 100_000;
 const RATE_SEMI_GROUP = 135_000;
@@ -137,6 +137,8 @@ export default function Finance() {
           incomeXuYuan += Math.round(durationMinutes(s) / 60 * rate);
         });
         if (monthStr === '2026-06') incomeXuYuan += XUYUAN_ADJ_2026_06;
+        const taxXuYuan = xuYuanTax(incomeXuYuan);
+        const incomeXuYuanNet = incomeXuYuan - taxXuYuan;
 
         // Pribadi & WenWen: paket → harga paket penuh di bulan startDate; per-sesi → per sesi selesai
         data.students
@@ -196,10 +198,10 @@ export default function Finance() {
         });
         const incomeMargin = incomeMarginRealized + incomeMarginScheduled;
 
-        const totalOwnerIncome = incomeXuYuan + incomeWorksheet + incomePribadi + incomeWenwen + incomeMarginRealized;
+        const totalOwnerIncome = incomeXuYuanNet + incomeWorksheet + incomePribadi + incomeWenwen + incomeMarginRealized;
 
         const incomeRows = [
-          { label: t('fin.rowXuYuan'), value: incomeXuYuan },
+          { label: t('fin.rowXuYuan'), value: incomeXuYuanNet, gross: incomeXuYuan, tax: taxXuYuan },
           { label: t('fin.rowWorksheet'), value: incomeWorksheet },
           { label: 'Pribadi', value: incomePribadi },
           { label: 'WenWen_AiZhongWen', value: incomeWenwen },
@@ -237,6 +239,11 @@ export default function Finance() {
                       <span className="ml-1.5 text-xs tabular-nums text-blue-500">
                         → {formatCurrency(row.forecast!)}
                       </span>
+                    )}
+                    {'tax' in row && (row.tax ?? 0) > 0 && (
+                      <div className="text-[11px] tabular-nums text-gray-400 dark:text-gray-500">
+                        {t('xy.gross')} {formatCurrency(row.gross!)} · {t('xy.tax')} −{formatCurrency(row.tax!)}
+                      </div>
                     )}
                   </div>
                 </div>

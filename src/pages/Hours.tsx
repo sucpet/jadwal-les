@@ -6,7 +6,7 @@ import XLSXStyle from 'xlsx-js-style';
 import { useApp } from '../store/AppContext';
 import { useLang } from '../store/LanguageContext';
 import type { LessonSession, Student } from '../types';
-import { xuYuanCycleStart as cycleStart, xuYuanCycleLabel as cycleLabel, durationMinutes, formatDuration } from '../utils/xuyuan';
+import { xuYuanCycleStart as cycleStart, xuYuanCycleLabel as cycleLabel, durationMinutes, formatDuration, xuYuanTax } from '../utils/xuyuan';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -236,6 +236,17 @@ function exportCycleToExcel(cycle: CycleEntry, worksheets: { studentId: string; 
     grandTotalMinutes > 0 ? Math.round((grandTotalMinutes / 60) * 100) / 100 : '',
     grandTotalEarning,
   ]);
+  styleRow(ri, [sSubLeft, sSubRight, sSubLeft, sSubRight, sSubRight]);
+  ri++;
+
+  // ── Pajak PPh 21: hanya atas jam mengajar (worksheet tidak dipotong) ────────
+  const lessonGross = grandTotalEarning - grandTotalWsPages * WORKSHEET_PRICE;
+  const tax = xuYuanTax(lessonGross);
+  rows.push([t('hours.taxRow'), '', '', '', -tax]);
+  styleRow(ri, [sDataLeft, sDataRight, sDataLeft, sDataRight, sDataRight]);
+  ri++;
+
+  rows.push([t('hours.netTotal'), '', '', '', grandTotalEarning - tax]);
   styleRow(ri, [sGrandLeft, sGrandRight, sGrandLeft, sGrandRight, sGrandRight]);
 
   // ── Build sheet ─────────────────────────────────────────────────────────────

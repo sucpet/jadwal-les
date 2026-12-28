@@ -212,6 +212,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     'hours.colIncome': 'Pendapatan (Rp)',
     'hours.totalRow': 'Total {name}',
     'hours.grandTotal': 'TOTAL KESELURUHAN',
+    'hours.taxRow': 'PAJAK PPh 21 (JAM MENGAJAR ÷ 2 × 5%)',
+    'hours.netTotal': 'TOTAL BERSIH',
+    'xy.gross': 'Bruto',
+    'xy.tax': 'Pajak PPh 21 (÷ 2 × 5%)',
+    'xy.net': 'Bersih setelah pajak',
 
     // finance
     'fin.title': 'Keuangan',
@@ -666,6 +671,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     'hours.colIncome': 'Income (Rp)',
     'hours.totalRow': 'Total {name}',
     'hours.grandTotal': 'GRAND TOTAL',
+    'hours.taxRow': 'PPh 21 TAX (TEACHING HOURS ÷ 2 × 5%)',
+    'hours.netTotal': 'NET TOTAL',
+    'xy.gross': 'Gross',
+    'xy.tax': 'PPh 21 tax (÷ 2 × 5%)',
+    'xy.net': 'Net after tax',
 
     // finance
     'fin.title': 'Finance',
