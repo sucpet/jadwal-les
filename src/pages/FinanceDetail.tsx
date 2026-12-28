@@ -197,7 +197,8 @@ export default function FinanceDetail() {
     const totalLaoshiMarginForecast  = totalLaoshiMargin + totalLaoshiMarginScheduled;
 
     const grandTotal         = totalXuYuan + totalWorksheet + totalPrepaid + totalPostpaid + totalPayments + totalLaoshiMargin;
-    const grandTotalForecast = totalXuYuanForecast + totalWorksheet + totalPrepaid + totalPostpaid + totalPayments + totalLaoshiMarginForecast;
+    // totalXuYuanForecast sudah termasuk worksheet — jangan ditambah lagi
+    const grandTotalForecast = totalXuYuanForecast + totalPrepaid + totalPostpaid + totalPayments + totalLaoshiMarginForecast;
 
     return (
       <div className="max-w-2xl mx-auto space-y-6">
