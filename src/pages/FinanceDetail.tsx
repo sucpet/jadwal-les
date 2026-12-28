@@ -314,7 +314,7 @@ export default function FinanceDetail() {
         {xuyuanStudents.length > 0 && (
           <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 px-5 py-4">
             <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">{t('fd.forecastTitle')}</p>
-            <div className="flex items-end justify-between">
+            <div className="flex items-start gap-4 justify-between">
               <div className="space-y-1">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   {t('fd.forecastRealized')}&nbsp;
