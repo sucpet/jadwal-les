@@ -137,8 +137,6 @@ export default function Finance() {
           incomeXuYuan += Math.round(durationMinutes(s) / 60 * rate);
         });
         if (monthStr === '2026-06') incomeXuYuan += XUYUAN_ADJ_2026_06;
-        const taxXuYuan = xuYuanTax(incomeXuYuan);
-        const incomeXuYuanNet = incomeXuYuan - taxXuYuan;
 
         // Pribadi & WenWen: paket → harga paket penuh di bulan startDate; per-sesi → per sesi selesai
         data.students
@@ -176,6 +174,13 @@ export default function Finance() {
           .filter(w => w.date >= xyCycleStart && w.date <= xyCycleEnd && ownerStudentIds.has(w.studentId))
           .reduce((sum, w) => sum + w.pages * WORKSHEET_PRICE, 0);
 
+        // Pajak PPh 21 dari total akhir XuYuan (jam + worksheet), dibagi ke dua baris
+        const taxXuYuanAll = xuYuanTax(incomeXuYuan + incomeWorksheet);
+        const taxXuYuan = xuYuanTax(incomeXuYuan);
+        const taxWorksheet = taxXuYuanAll - taxXuYuan;
+        const incomeXuYuanNet = incomeXuYuan - taxXuYuan;
+        const incomeWorksheetNet = incomeWorksheet - taxWorksheet;
+
         // Margin laoshi: selisih rate murid - honor laoshi per sesi
         let incomeMarginRealized = 0;
         let incomeMarginScheduled = 0;
@@ -198,11 +203,11 @@ export default function Finance() {
         });
         const incomeMargin = incomeMarginRealized + incomeMarginScheduled;
 
-        const totalOwnerIncome = incomeXuYuanNet + incomeWorksheet + incomePribadi + incomeWenwen + incomeMarginRealized;
+        const totalOwnerIncome = incomeXuYuanNet + incomeWorksheetNet + incomePribadi + incomeWenwen + incomeMarginRealized;
 
         const incomeRows = [
           { label: t('fin.rowXuYuan'), value: incomeXuYuanNet, gross: incomeXuYuan, tax: taxXuYuan },
-          { label: t('fin.rowWorksheet'), value: incomeWorksheet },
+          { label: t('fin.rowWorksheet'), value: incomeWorksheetNet, gross: incomeWorksheet, tax: taxWorksheet },
           { label: 'Pribadi', value: incomePribadi },
           { label: 'WenWen_AiZhongWen', value: incomeWenwen },
           { label: t('fin.rowMargin'), value: incomeMarginRealized, forecast: incomeMargin },

@@ -239,9 +239,8 @@ function exportCycleToExcel(cycle: CycleEntry, worksheets: { studentId: string; 
   styleRow(ri, [sSubLeft, sSubRight, sSubLeft, sSubRight, sSubRight]);
   ri++;
 
-  // ── Pajak PPh 21: hanya atas jam mengajar (worksheet tidak dipotong) ────────
-  const lessonGross = grandTotalEarning - grandTotalWsPages * WORKSHEET_PRICE;
-  const tax = xuYuanTax(lessonGross);
+  // ── Pajak PPh 21 dari total akhir (jam mengajar + worksheet) ────────────────
+  const tax = xuYuanTax(grandTotalEarning);
   rows.push([t('hours.taxRow'), '', '', '', -tax]);
   styleRow(ri, [sDataLeft, sDataRight, sDataLeft, sDataRight, sDataRight]);
   ri++;

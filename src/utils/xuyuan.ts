@@ -38,8 +38,8 @@ export function formatRp(n: number): string {
   return 'Rp ' + n.toLocaleString('id-ID');
 }
 
-// Pajak PPh 21 bukan pegawai atas gaji jam mengajar XuYuan:
-// DPP = 50% bruto, tarif 5% → (bruto / 2) × 5% (efektif 2,5%). Worksheet tidak dipotong.
+// Pajak PPh 21 bukan pegawai atas total gaji XuYuan (jam mengajar + worksheet):
+// DPP = 50% bruto, tarif 5% → (bruto / 2) × 5% (efektif 2,5%).
 export function xuYuanTax(gross: number): number {
   return Math.round((gross / 2) * 0.05);
 }

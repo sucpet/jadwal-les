@@ -147,15 +147,17 @@ export default function FinanceDetail() {
       .sort((a, b) => a.payment.date.localeCompare(b.payment.date));
 
     const xuyuanAdj     = monthStr === '2026-06' ? XUYUAN_ADJ_2026_06 : 0;
-    // Gaji jam mengajar XuYuan dipotong PPh 21: (bruto / 2) × 5%. Angka utama = bersih.
+    // Total akhir XuYuan (jam + worksheet) dipotong PPh 21: (bruto / 2) × 5%. Angka utama = bersih.
     const grossXuYuan          = xuyuanRows.reduce((s, r) => s + r.income, 0) + xuyuanAdj;
+    const grossWorksheet       = worksheetRows.reduce((s, r) => s + r.income, 0);
     const taxXuYuan            = xuYuanTax(grossXuYuan);
+    const taxWorksheet         = xuYuanTax(grossXuYuan + grossWorksheet) - taxXuYuan;
     const totalXuYuan          = grossXuYuan - taxXuYuan;
+    const totalWorksheet       = grossWorksheet - taxWorksheet;
     const grossXuYuanScheduled = xuyuanRows.reduce((s, r) => s + r.scheduledIncome, 0);
-    const taxXuYuanForecast    = xuYuanTax(grossXuYuan + grossXuYuanScheduled);
-    const totalXuYuanScheduled = (grossXuYuan + grossXuYuanScheduled - taxXuYuanForecast) - totalXuYuan;
-    const totalWorksheet = worksheetRows.reduce((s, r) => s + r.income, 0);
-    const totalXuYuanForecast  = totalXuYuan + totalXuYuanScheduled + totalWorksheet;
+    const grossXuYuanForecast  = grossXuYuan + grossXuYuanScheduled + grossWorksheet;
+    const totalXuYuanForecast  = grossXuYuanForecast - xuYuanTax(grossXuYuanForecast);
+    const totalXuYuanScheduled = totalXuYuanForecast - totalXuYuan - totalWorksheet;
     const totalPrepaid  = prepaidRows.reduce((s, r) => s + r.packagePrice, 0);
     const totalPostpaid = postpaidRows.reduce((s, r) => s + r.income, 0);
     const totalPayments = paymentRows.reduce((s, r) => s + r.payment.amount, 0);
@@ -289,6 +291,20 @@ export default function FinanceDetail() {
                   </tr>
                 ))}
               </tbody>
+              <tfoot className="border-t border-gray-100 dark:border-gray-700">
+                <tr>
+                  <td colSpan={2} className="pt-2 text-xs text-gray-400 dark:text-gray-500">{t('xy.gross')}</td>
+                  <td className="pt-2 text-right tabular-nums text-xs text-gray-500 dark:text-gray-400">{formatCurrency(grossWorksheet)}</td>
+                </tr>
+                <tr>
+                  <td colSpan={2} className="py-0.5 text-xs text-gray-400 dark:text-gray-500">{t('xy.tax')}</td>
+                  <td className="py-0.5 text-right tabular-nums text-xs text-red-500 dark:text-red-400">−{formatCurrency(taxWorksheet)}</td>
+                </tr>
+                <tr>
+                  <td colSpan={2} className="pt-1 text-sm font-semibold text-gray-800 dark:text-gray-200">{t('xy.net')}</td>
+                  <td className="pt-1 text-right tabular-nums text-sm font-bold text-gray-900 dark:text-white">{formatCurrency(totalWorksheet)}</td>
+                </tr>
+              </tfoot>
             </table></div>
           </Section>
         )}
