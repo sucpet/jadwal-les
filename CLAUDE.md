@@ -40,6 +40,7 @@ Tests only cover the pure functions in `src/utils/`. There are no component test
 - `billingType` is either `per-session` (postpaid) or `package` (prepaid, via `SessionPackage`). `getPackageStatus` and `student-groups.ts` decide which sessions count against which package.
 - `deferredPayment` students are paid by an institution. Their revenue is recognized when a `Payment` is recorded, not when a session completes (see `pages/Finance.tsx`).
 - The `xuyuan` student group bills on a cycle from the 26th to the 25th (`utils/xuyuan.ts`). Other groups bill by calendar month.
+- XuYuan pay (teaching hours + worksheet, all cycles) is reduced by PPh 21 tax: `xuYuanTax(gross) = round((gross / 2) × 5%)` in `utils/xuyuan.ts`. Tax is computed on the combined total, then split across the hours and worksheet rows (`tax(hours)` and `tax(hours + worksheet) − tax(hours)`) so they add up to the exact rupiah. Net is the main figure in Finance, FinanceDetail and the cycle Excel export; gross and tax are shown as secondary detail.
 
 **App shell (`src/App.tsx`)**
 - Supabase auth gate. After 5 hours the user is force-logged-out (`jadwal-les-login-at` in localStorage).
