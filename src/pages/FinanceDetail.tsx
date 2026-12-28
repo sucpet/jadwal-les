@@ -339,6 +339,12 @@ export default function FinanceDetail() {
               <div className="text-right">
                 <p className="text-[11px] text-gray-400 dark:text-gray-500 mb-0.5">{t('fd.forecastProjected')}</p>
                 <p className="text-2xl font-bold tabular-nums text-blue-600 dark:text-blue-400">{formatCurrency(totalXuYuanForecast)}</p>
+                {grossXuYuanForecast > totalXuYuanForecast && (
+                  <div className="mt-1 space-y-0.5 text-[11px] tabular-nums text-gray-400 dark:text-gray-500">
+                    <p>{t('xy.gross')} {formatCurrency(grossXuYuanForecast)}</p>
+                    <p>{t('xy.tax')} <span className="text-red-500 dark:text-red-400">−{formatCurrency(grossXuYuanForecast - totalXuYuanForecast)}</span></p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
